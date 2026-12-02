@@ -4,13 +4,13 @@
   var cfg = window.APP_CONFIG || {};
   var DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   var HEAD = ["Data", "Loja", "Quantidade", "Produto", "Urgente", "Observação do pedido", "Hora", "Login", "Categoria", "Pedido por"];
-  var CATEGORIAS = ["CONGELADOR", "LINGUIÇAS", "CARVÃO", "PÃO DE ALHO / QUEIJO COALHO"];
+  var CATEGORIAS = ["CONGELADOR", "LINGUIÇAS NOBRE SABOR", "SALGADOS", "COPACOL"];
   var LOJAS_MODELO = ["AREAL","BANDEIRANTE","BICALHO","ESTRUTURAL","RECANTO I","SAMAMBAIA","SAMAMBAIA SUL","RIACHO FUNDO","TAGUACENTER","RECANTO II","VILA DIMAS"];
 var PRODUTOS_POR_CATEGORIA = {
   "CONGELADOR": ["ASA DE FRANGO","COXINHA DA ASA","COXA / SOBRECOXA","FILE DE FRANGO","PEITO DE FRANGO","FRANGO INTEIRO","GALINHA SABOROSA","MOELA","CORACAO DE FRANGO","PE DE FRANGO","PESCOCO DE PERU","FIGADO BOVINO","LINGUA BOVINA","CORACAO BOVINO","CUPIM A","CUPIM B","RABADA","LAGARTO","CHARQUE BOVINO","MOCOTO BOVINO","BANDA SUINA","CARRE SUINO","COSTELINHA FRESCA","COSTELINHA SALGADA","JOELHINHO SALGADO","LOMBO SALGADO","ORELHA SALGADA","PE SALGADO","RABO SALGADO","TOUCINHO","BUCHO","BATATA PALITO LAR","BATATA BEM BRASIL 1,05KG","BATATA MC CAIN","PAO DE ALHO TRADICIONAL","PAO DE ALHO APIM","PAO DE ALHO BOLA","NUGGETS","HAMBURGUER BOUA","AVE FAMILIA","SALSICHA","CALABRESA","LINGUICA SUINA","LINGUICA PAIO","LINGUICA SUPER FRANGO","LINGUICA SEARA","BACON","COSTELA DEFUMADA","FRISSURA","COXA DORSAL"],
-  "LINGUIÇAS": ["LINGUICA SUINA","LINGUICA PAIO","LINGUICA SUPER FRANGO","LINGUICA SEARA","CALABRESA","SALSICHA"],
-  "CARVÃO": ["CARVAO"],
-  "PÃO DE ALHO / QUEIJO COALHO": ["PAO DE ALHO TRADICIONAL","PAO DE ALHO APIM","PAO DE ALHO BOLA","QUEIJO COALHO"]
+  "LINGUIÇAS NOBRE SABOR": ["LINGUICA SUINA","LINGUICA PAIO","LINGUICA SUPER FRANGO","LINGUICA SEARA","CALABRESA","SALSICHA"],
+  "SALGADOS": ["ORELHA","PE","RABO","COSTELA","LOMBO","COSTELA DEFUMADA","BACON","LINGUICA CALABRESA"],
+  "COPACOL": ["BATATA","FILE DE TILAPIA","PETISCOS"]
 };
   var LIM_CX = 9, LIM_KG = 80;               // estoque em excesso: mais de 9 caixas ou mais de 80 KG
 var UNID = { cx: "Caixas", kg: "KG", un: "UN", unidade: "UN", UN: "UN", UNIDADE: "UN", CX: "Caixas", KG: "KG" };
@@ -557,9 +557,9 @@ validacoes.push({
     var rel = h("div", { class: "print-only" });
     var inCat = h("select", { id: "est-cat", "aria-label": "Categoria" },
   h("option", { value: "CONGELADOR" }, "CONGELADOR"),
-  h("option", { value: "LINGUIÇAS" }, "LINGUIÇAS"),
-  h("option", { value: "PAO DE ALHO/QUEIJO COALHO" }, "PÃO DE ALHO / QUEIJO COALHO"),
-  h("option", { value: "CARVAO" }, "CARVÃO"),
+  h("option", { value: "LINGUIÇAS NOBRE SABOR" }, "LINGUIÇAS NOBRE SABOR"),
+  h("option", { value: "SALGADOS" }, "SALGADOS"),
+  h("option", { value: "COPACOL" }, "COPACOL"),
   h("option", { value: "CAMARA FRIA" }, "CÂMARA FRIA")
 );inCat.onchange = function() { pintar(); };
 var inProd = h("input", { id: "est-prod", placeholder: "Produto" });
